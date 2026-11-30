@@ -1,0 +1,6 @@
+﻿shipment mode,record_count,on_or_before_schedule_pct,late_pct,median_days_from_schedule
+Air,6113,90.4,9.6,0.0
+Air Charter,650,88.46,11.54,-13.0
+Ocean,371,82.48,17.52,0.0
+Truck,2830,83.92,16.08,0.0
+(not recorded),360,98.89,1.11,0.0

@@ -1,0 +1,120 @@
+﻿indicator,label,unit,year,nigeria,peer_average,stable_group_average
+planned_wait_weeks,Planned operation waiting time,weeks,2018,10.8875,9.3479,7.9781
+planned_wait_weeks,Planned operation waiting time,weeks,2019,11.2125,9.4375,7.97
+planned_wait_weeks,Planned operation waiting time,weeks,2020,14.0062,13.1104,10.0219
+planned_wait_weeks,Planned operation waiting time,weeks,2021,18.7937,18.3792,12.1344
+planned_wait_weeks,Planned operation waiting time,weeks,2022,16.0813,15.9083,10.0156
+planned_wait_weeks,Planned operation waiting time,weeks,2023,14.3875,13.7583,9.0294
+planned_wait_weeks,Planned operation waiting time,weeks,2024,14.0687,12.5104,8.4313
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2018,77.65,72.5771,81.1925
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2019,78.1625,72.5187,81.2625
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2020,77.0812,72.3167,80.8044
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2021,69.75,63.1812,73.3856
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2022,63.5125,56.1333,67.8756
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2023,66.9938,60.6292,71.0813
+emergency_within_four_hours_pct,Emergency care completed within four hours,percent,2024,68.1,62.5208,73.0869
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2018,66.4875,62.4167,73.4194
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2019,65.3812,62.8917,74.0287
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2020,82.5,76.3187,78.1987
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2021,81.6688,76.7333,79.2325
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2022,71.475,66.8708,79.2656
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2023,66.5125,64.1417,75.1088
+intensive_care_occupancy_pct,Intensive care beds in use,percent,2024,66.0312,63.2208,73.9669
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2018,14.6312,13.1625,12.9625
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2019,15.2438,13.175,12.7462
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2020,15.7125,13.2021,12.75
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2021,14.6188,13.5375,12.8444
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2022,14.7375,12.9729,12.8738
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2023,14.825,13.3937,12.9162
+emergency_readmissions_pct,Emergency readmissions within thirty days,percent,2024,14.5938,13.4042,13.0106
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2018,0.5075,1.3608,3.1572
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2019,0.5069,1.349,3.1324
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2020,0.5019,1.334,3.0998
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2021,0.4975,1.3194,3.061
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2022,0.4881,1.3048,3.0373
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2023,0.48,1.3046,3.0111
+hospital_beds_per_1000,Hospital beds per thousand people,beds per thousand people,2024,0.4775,1.2819,2.9811
+average_hospital_stay_days,Average hospital stay,days,2018,5.1,5.2104,6.3244
+average_hospital_stay_days,Average hospital stay,days,2019,5.2375,5.3375,6.3425
+average_hospital_stay_days,Average hospital stay,days,2020,5.2375,5.3312,6.3237
+average_hospital_stay_days,Average hospital stay,days,2021,5.1063,5.2438,6.285
+average_hospital_stay_days,Average hospital stay,days,2022,5.2125,5.2354,6.2806
+average_hospital_stay_days,Average hospital stay,days,2023,5.1188,5.2771,6.2663
+average_hospital_stay_days,Average hospital stay,days,2024,5.175,5.2646,6.3156
+health_spending_per_person,Health spending per person,US dollars per person,2018,64.1875,81.8958,5791.8562
+health_spending_per_person,Health spending per person,US dollars per person,2019,67.0,84.875,5991.0813
+health_spending_per_person,Health spending per person,US dollars per person,2020,69.1875,87.625,6209.6625
+health_spending_per_person,Health spending per person,US dollars per person,2021,70.9375,91.1667,6419.3188
+health_spending_per_person,Health spending per person,US dollars per person,2022,73.5625,95.4167,6671.2188
+health_spending_per_person,Health spending per person,US dollars per person,2023,76.5625,98.25,6876.6375
+health_spending_per_person,Health spending per person,US dollars per person,2024,80.1875,101.4792,7143.9438
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2018,-0.25,-0.1313,-1.3675
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2019,-1.225,-0.4854,-1.2469
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2020,19.0375,28.2417,4.5506
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2021,20.3875,30.5271,6.0881
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2022,11.825,18.0292,21.3906
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2023,8.3625,11.9688,14.015
+excess_deaths_per_100k,Deaths above the pre-pandemic expected level,deaths per hundred thousand people,2024,8.4187,10.5125,5.1856
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2018,12.5244,6.4262,7.8764
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2019,12.5056,6.4273,7.8811
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2020,13.3438,7.5419,8.0928
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2021,13.3994,7.6515,8.1644
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2022,13.0875,7.1696,8.7655
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2023,12.8788,6.9183,8.4859
+all_cause_death_rate,All-cause death rate,deaths per thousand people,2024,12.9187,6.8962,8.1453
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2018,2.7606,4.3535,10.0448
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2019,2.8306,4.4754,10.2188
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2020,2.9725,4.6465,10.2984
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2021,3.0838,4.805,10.4692
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2022,3.2119,4.9304,10.6313
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2023,3.3487,5.1002,10.7896
+recorded_heart_and_circulation_conditions,Recorded heart and circulation conditions,percent,2024,3.4431,5.2471,10.9202
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2018,3.6831,11.2444,5.5593
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2019,3.8256,11.3096,5.6833
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2020,3.9794,11.481,5.8165
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2021,4.0563,11.58,5.9041
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2022,4.2225,11.7079,6.0329
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2023,4.3744,11.8617,6.1608
+age_adjusted_adult_diabetes,Age-adjusted adult diabetes,percent,2024,4.5056,11.9763,6.2619
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2018,61.3937,94.5542,659.6637
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2019,59.7812,94.425,665.0038
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2020,63.0187,95.0979,669.4981
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2021,64.3125,95.7729,673.47
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2022,65.7375,95.9479,677.7769
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2023,65.925,96.6375,683.4756
+recorded_new_cancer_diagnoses,Recorded new cancer diagnoses,diagnoses per hundred thousand people,2024,67.7375,97.3438,688.5181
+respiratory_illness_consultations,Respiratory illness consultations,percent,2018,7.4106,7.4548,9.4081
+respiratory_illness_consultations,Respiratory illness consultations,percent,2019,7.325,7.5175,9.3988
+respiratory_illness_consultations,Respiratory illness consultations,percent,2020,8.2194,8.7637,10.6979
+respiratory_illness_consultations,Respiratory illness consultations,percent,2021,8.3825,8.8237,10.8641
+respiratory_illness_consultations,Respiratory illness consultations,percent,2022,7.5331,7.8671,9.78
+respiratory_illness_consultations,Respiratory illness consultations,percent,2023,7.1738,7.489,9.4276
+respiratory_illness_consultations,Respiratory illness consultations,percent,2024,7.275,7.4408,9.4253
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2018,0.395,0.5883,4.102
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2019,0.395,0.5883,4.1135
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2020,0.4025,0.6058,4.1425
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2021,0.395,0.5967,4.1995
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2022,0.3925,0.6158,4.2378
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2023,0.405,0.62,4.2942
+doctors_per_1000,Doctors per thousand people,doctors per thousand people,2024,0.41,0.625,4.3392
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2018,0.89,1.6567,13.0923
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2019,0.8975,1.6967,13.1143
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2020,0.8725,1.7067,13.3812
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2021,0.8975,1.695,13.5173
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2022,0.895,1.7067,13.6405
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2023,0.9175,1.7625,13.6668
+nurses_per_1000,Nurses and midwives per thousand people,nurses per thousand people,2024,0.9175,1.7725,13.863
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2018,6.5,8.1,6.5975
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2019,7.375,7.9167,6.7575
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2020,7.475,10.8167,8.505
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2021,8.675,10.9417,9.75
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2022,10.5,14.6417,10.575
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2023,8.675,11.3167,8.82
+vacant_clinical_posts_pct,Vacant clinical posts,percent,2024,7.2,9.4083,7.62
+staff_burnout_score,Staff burnout score,score points,2018,56.225,57.2667,57.825
+staff_burnout_score,Staff burnout score,score points,2019,56.525,60.0083,59.5225
+staff_burnout_score,Staff burnout score,score points,2020,62.7,66.1083,66.4575
+staff_burnout_score,Staff burnout score,score points,2021,66.275,68.1917,69.6975
+staff_burnout_score,Staff burnout score,score points,2022,69.575,72.0167,72.64
+staff_burnout_score,Staff burnout score,score points,2023,64.25,68.5833,67.58
+staff_burnout_score,Staff burnout score,score points,2024,61.25,63.3333,63.055

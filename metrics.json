@@ -1,0 +1,44 @@
+{
+  "validation": "Four-fold GroupKFold; each test fold contains countries not used to fit that fold.",
+  "fold_count": 4,
+  "association_model_mae_weeks": 3.3187,
+  "always_average_mae_weeks": 3.6452,
+  "r_squared": 0.1168,
+  "fold_results": [
+    {
+      "association_model_mae_weeks": 3.0942,
+      "always_average_mae_weeks": 3.7556,
+      "r_squared": 0.1867
+    },
+    {
+      "association_model_mae_weeks": 3.2803,
+      "always_average_mae_weeks": 3.691,
+      "r_squared": 0.0601
+    },
+    {
+      "association_model_mae_weeks": 3.4417,
+      "always_average_mae_weeks": 3.8476,
+      "r_squared": 0.2223
+    },
+    {
+      "association_model_mae_weeks": 3.4585,
+      "always_average_mae_weeks": 3.2868,
+      "r_squared": -0.0021
+    }
+  ],
+  "features": [
+    "icu_occupancy_pct",
+    "ed_4hr_pct",
+    "beds_per_1000",
+    "avg_length_of_stay_days",
+    "readmission_30d_pct",
+    "respiratory_illness_pct",
+    "health_spend_per_capita_usd",
+    "doctors_per_1000",
+    "nurses_per_1000",
+    "vacancy_rate_pct",
+    "burnout_index"
+  ],
+  "label": "Association model, not a forecast for decisions.",
+  "model_file": "model/elective_wait_model.joblib"
+}

@@ -1,0 +1,6 @@
+﻿product group,record_count,on_or_before_schedule_pct,late_pct,median_days_from_schedule
+ACT,16,100.0,0.0,0.0
+ANTM,22,100.0,0.0,0.0
+ARV,8550,87.45,12.55,0.0
+HRDT,1728,93.46,6.54,0.0
+MRDT,8,100.0,0.0,0.0

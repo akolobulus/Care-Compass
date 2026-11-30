@@ -1,0 +1,44 @@
+﻿country,record_count,on_or_before_schedule_pct,late_pct,median_days_from_schedule
+Afghanistan,3,100.0,0.0,0.0
+Angola,7,100.0,0.0,0.0
+Belize,1,100.0,0.0,-14.0
+Benin,13,76.92,23.08,-4.0
+Botswana,70,97.14,2.86,0.0
+Burkina Faso,2,100.0,0.0,0.0
+Burundi,98,61.22,38.78,0.0
+Cameroon,75,90.67,9.33,0.0
+"Congo, DRC",333,75.08,24.92,0.0
+Cote dIvoire,1083,87.63,12.37,0.0
+Dominican Republic,52,92.31,7.69,0.0
+Ethiopia,216,94.44,5.56,0.0
+Ghana,58,86.21,13.79,0.0
+Guatemala,15,86.67,13.33,0.0
+Guinea,1,100.0,0.0,0.0
+Guyana,237,89.87,10.13,0.0
+Haiti,655,90.53,9.47,0.0
+Kazakhstan,2,100.0,0.0,0.0
+Kenya,111,87.39,12.61,0.0
+Kyrgyzstan,2,100.0,0.0,0.0
+Lebanon,8,100.0,0.0,0.0
+Lesotho,4,100.0,0.0,0.0
+Liberia,6,100.0,0.0,0.0
+Libya,8,87.5,12.5,0.0
+Malawi,14,100.0,0.0,0.0
+Mali,17,100.0,0.0,0.0
+Mozambique,631,81.62,18.38,0.0
+Namibia,95,98.95,1.05,0.0
+Nigeria,1194,88.11,11.89,0.0
+Pakistan,15,100.0,0.0,0.0
+Rwanda,430,91.4,8.6,0.0
+Senegal,3,66.67,33.33,0.0
+Sierra Leone,4,100.0,0.0,0.0
+South Africa,1406,91.82,8.18,0.0
+South Sudan,164,87.2,12.8,0.0
+Sudan,46,100.0,0.0,0.0
+Swaziland,35,91.43,8.57,0.0
+Tanzania,519,87.28,12.72,0.0
+Togo,3,66.67,33.33,0.0
+Uganda,779,87.42,12.58,0.0
+Vietnam,688,99.13,0.87,0.0
+Zambia,683,84.19,15.81,0.0
+Zimbabwe,538,85.69,14.31,0.0

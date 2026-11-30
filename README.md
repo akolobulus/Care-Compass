@@ -1,52 +1,169 @@
 # Care-Compass
 
-GitHub repository: [akolobulus/Care-Compass](https://github.com/akolobulus/Care-Compass)
+**An AI-assisted planning dashboard that helps health planners see capacity pressure, pandemic recovery and supply-delivery signals in one place, and see exactly where the evidence stops.**
 
-**A global health-planning dashboard for understanding capacity pressure, recovery and supply-delivery signals.**
+GitHub: [akolobulus/Care-Compass](https://github.com/akolobulus/Care-Compass) | Track: Health | Team: Akolo Bulus (lead), Amarachi Grace Onyeabor, Hettithanthrige Vidun Tharumika Ariyawansha
 
-Care-Compass turns complex health-system files into an executive-friendly, plain-English view. It helps planners compare measured patterns, examine Nigeria in peer context, and identify what evidence is still needed before decisions about capacity, essential supplies or resource use can be made.
+> **Data notice.** The health-system panel (32 countries, 212 fictional regions, 2018 to 2024) is simulated training data. Country names and reference attributes are real; every performance, workforce and spending figure is not. Nothing here is real-world evidence. The shipment and demand files are separate sources and are never joined to the panel.
 
-The prototype brings together complementary datasets without pretending that they form one joined operational record:
+---
 
-- The health-system panel supports cross-country comparisons of hospital access, capacity, workforce, spending and selected health outcomes. Its performance, workforce and spending figures are simulated training data.
-- The historical shipment file supports analysis of scheduled versus recorded delivery dates, shipment modes, product groups and recorded freight costs. Its period does not overlap the health-system panel.
-- The separate demand file is presented only as unverified scenario data. It has no supplied demand unit or location, and its free-text item descriptions are not documented as a mapping to the medical-item labels.
+## At a glance
 
-Every dashboard page shows the simulated-data notice. Every chart names its source and includes the notice. The shipment and demand datasets are kept separate from the simulated health panel; none of the supplied files proves facility stock-outs, expired medicines, clinical waste, unnecessary procurement, utility use or emissions.
+| | |
+|---|---|
+| **Users** | Government health planners (federal and state), hospital managers, health analysts, supply-chain and procurement officers |
+| **Problem** | Capacity, recovery and supply evidence sits in separate files and periods. Reconciling it by hand is slow, error-prone and easy to over-interpret |
+| **Solution** | One dashboard with validated calculations, a Nigeria peer profile, a shipment-timing view, an executive report and a question box that answers only from computed facts |
+| **AI and data** | Reproducible pipeline, association model validated with whole countries held out, fact-grounded question answering, automated tests |
+| **Key design choice** | Evidence boundaries: incompatible sources are kept apart and each page says what it can and cannot prove |
+| **Status** | Working local prototype (Streamlit). Pitch video and slide deck still to be produced. No real-world impact measured yet |
 
-## What the prototype does
+---
 
-- Calculates a relative cross-country capacity-strain measure and highlights the most stable and most strained groups.
-- Shows Nigeria's yearly measures and comparisons with lower-middle-income peers and the lowest-strain group.
-- Tracks emergency access, planned-operation waits, intensive-care occupancy, readmissions, beds, hospital stays, spending, workforce pressure and selected disease measures.
-- Summarizes historical delivery timing for all included countries and for Nigeria, with yearly, shipment-mode and product-group views.
-- Compares the two shipment CSV versions for record IDs and selected fields, while counting the shared records only once.
-- Shows the demand file with its missing unit, missing geography and unclear item-description mapping made explicit.
-- Provides a longer executive report, a glossary, source-aware charts and a facts-based question box.
-- Evaluates an association model using country-held-out validation. It is labelled **“association model, not a forecast for decisions.”**
+## 1. The problem and who it affects
 
-## Fit to the Health Track
+Health systems must serve more patients while keeping essential supplies available and limiting waste. The pandemic showed how fast that breaks: intensive-care units ran full, emergency targets were missed and waiting lists grew. Every extra unit of capacity also consumes supplies, power and water and creates clinical waste.
 
-| Judging area | What Care-Compass demonstrates | Evidence or next step |
+Planners trying to respond face three workplace problems:
+
+1. **Fragmented evidence.** Performance panels, shipment records and demand files use different keys, periods and units.
+2. **Manual reconciliation.** Stitching them together in spreadsheets is slow and hides errors, such as duplicate shipment lines.
+3. **Over-claiming risk.** Delivered on time is not the same as in stock at a clinic, and a correlation is not a cause. Decisions built on those leaps are fragile.
+
+### Why this is an AI-driven workplace transformation problem
+
+The planner's job is to turn scattered data into a defensible decision. Care-Compass changes how that work is done:
+
+| Today | With Care-Compass |
+|---|---|
+| Analyst merges files by hand, once, for one report | Repeatable pipeline: `compute_facts.py` regenerates every figure from the raw CSVs |
+| Questions go to an analyst and wait in a queue | Planner asks a plain-English question and gets an answer quoted from computed facts |
+| Reports mix measured findings with guesses | Every statement is a computed fact, an association, or a flagged data gap |
+| Missing data is discovered after a decision | Missing data (stock, expiry, waste, utilities, emissions) is listed up front as the next step |
+
+### Target users and the questions they ask
+
+| User | Question Care-Compass answers |
+|---|---|
+| State or federal planner | Which countries were most strained, which recovered, and where does Nigeria sit against lower-middle-income peers? |
+| Hospital manager | How did emergency access, waits, ICU occupancy and readmissions move, and what does workforce pressure look like? |
+| Supply-chain officer | How reliable was historical delivery timing by mode and product group, and how much freight-cost data is missing? |
+| Analyst or researcher | Which patterns are associated, which are not, and what evidence would be needed to claim more? |
+
+---
+
+## 2. The solution and user journey
+
+1. **Open the executive summary.** Read the headline findings in plain English, each with a source caption and the data notice.
+2. **Compare countries.** See the relative capacity-strain measure and the most stable and most strained groups.
+3. **Zoom into Nigeria.** Yearly measures, peer gaps (lower-middle-income and lowest-strain group) and workforce trends.
+4. **Check supply evidence.** Historical shipment timing by year, mode and product group, plus the unverified demand file with its gaps stated.
+5. **Ask a question.** The question box answers from computed facts and says when the data cannot answer.
+6. **Export.** Download the executive report and the CSV summaries for review.
+
+---
+
+## 3. What is new here (innovation)
+
+- **Evidence boundaries as a feature.** Most dashboards merge everything into one score. Care-Compass deliberately does not combine sources without compatible time and location keys, and shows why. This is a defensible approach for decisions in public health.
+- **Fact-grounded question box.** Answers are drawn from `facts.json`, so numbers trace back to a calculation. The chat does not invent figures.
+- **Whole-country validation.** The association model is tested by holding out entire countries, a stricter check than random splits, and is explicitly labelled as not a forecast.
+- **Source reconciliation built in.** Alternate shipment CSVs are matched by record ID and selected fields, and shared lines are counted once.
+- **Nigeria-first, globally comparable.** A focused country profile sits inside a 32-country comparison, so a ministry sees its own position and its peers.
+
+---
+
+## 4. How it works (technical implementation)
+
+```mermaid
+flowchart LR
+  A[Health panel CSVs<br/>simulated] --> V[Validate keys and joins]
+  S[Shipment CSVs<br/>historical] --> R[Reconcile duplicates<br/>count shared lines once]
+  D[Demand CSV<br/>unverified] --> U[Descriptive summary only]
+  V --> F[compute_facts.py<br/>facts.json and exports]
+  R --> F
+  U --> F
+  V --> M[train_model.py<br/>country-held-out validation]
+  F --> UI[Streamlit dashboard]
+  F --> C[Fact-grounded question box]
+  F --> P[Executive report]
+  M --> UI
+```
+
+| Component | What it does | Evidence it works |
 |---|---|---|
-| Problem relevance and understanding | Connects capacity strain, pandemic recovery, workforce pressure and historical delivery timing to questions faced by health planners and hospital managers. | Add verified facility-level stock, consumption, order, expiry and resource-use records to assess availability, avoidable procurement and environmental impact. |
-| Innovation and creativity | Brings country comparisons, a Nigeria trend profile, a longer executive report and a question box grounded in computed facts into one plain-English workflow. | Validate the workflow with planners and extend the evidence model when compatible operational data becomes available. |
-| Technical implementation | Reproducible CSV calculations, validated joins, source reconciliation, generated facts and exports, country-held-out model testing and automated Streamlit page checks. | Model validation is exploratory; it is not operational forecasting. Shipment and demand sources are analyzed separately rather than forced into an invalid join. |
-| Impact and scalability | Designed as a reusable global comparison and planning prototype, with Nigeria as a focused country profile. | No real-world impact or adoption has been measured. Test with intended users and locally governed data before operational use. |
-| User experience and product design | Plain-English labels, a glossary, chart captions, peer context, an executive download and a dedicated supply-and-demand evidence page. | Conduct usability sessions with health planners and hospital managers. |
-| Presentation and pitch | This README includes copy-ready submission text, a short pitch script and a slide outline. | Record the video and create and upload the slide deck; neither asset is included in this workspace. |
+| `scripts/compute_facts.py` | Validated joins, phase comparisons, strain index, Nigeria peer gaps, shipment timing, reconciliation | `tests/test_facts.py` |
+| `scripts/train_model.py` | Association model, whole countries held out, writes `metrics.json` | Metrics file regenerated on each run |
+| `backend/chat.py` | Answers from computed facts, states data gaps | `tests/test_chat.py` |
+| `backend/report.py` | Longer executive report | `tests/test_report.py` |
+| `app/app.py` | Streamlit pages, glossary, source-aware charts | `tests/test_app.py` (page loading) |
 
-### What the current evidence can support
+**Realistic by design.** CSV in, CSV and JSON out, no external service or paid API required. It runs on a laptop, which matters where connectivity and budgets are limited.
 
-The health panel supports comparisons of measured capacity, access, workforce and spending patterns in a simulated scenario. The shipment file supports historical, line-level delivery-timing comparisons and a view of which records include freight-cost values. The demand file supports only descriptive summaries of the values and status labels it contains.
+---
 
-Delivery before or on a scheduled date is not the same as stock being available at a care site. Freight costs are missing from some shipment lines and historical dollar values are not adjusted for inflation. The demand file has no supplied unit or country/facility field. These limits prevent a valid claim about clinical availability, shortages, waste, procurement efficiency or environmental impact.
+## 5. What the data shows (simulated scenario)
 
-The data also does not record policy decisions or interventions. The dashboard describes measured patterns and associations; it does not invent policy explanations or claim that one measure caused another. The shipment and demand files are not joined to the health panel because their dates and geographic keys do not support a defensible link.
+Headline patterns from the simulated panel. Cross-check each against the dashboard before presenting.
 
-## Run the prototype
+| Measure | Pre-pandemic | Acute phase | Latest |
+|---|---:|---:|---:|
+| ICU occupancy (all countries) | 72.3% | 81.8% | 72.0% (2024 Q4) |
+| ED 4-hour access | 81.1% | 77.4% | 72.2% (2024 Q4); low of 64.6% in 2022 Q3 |
+| Elective wait (weeks) | 9.2 | 15.2 | 11.3 (2024 Q4) |
+| Nigeria excess mortality (per 100k per quarter) | -0.6 | 24.0 | 8.4 (post-pandemic phase) |
+| Nigeria ED 4-hour access | 77.9% | 73.8% | 67.5% (post-pandemic phase) |
 
-From the project directory:
+- Emergency flow is the slowest part of the system to heal: ICU pressure returned to baseline on average, while ED 4-hour access is still about 9 points below it.
+- Nigeria's simulated spending is about 72 USD per person per year against about 4,781 for the United Kingdom, with 0.40 doctors per 1,000 people. In the simulated data, ICU pressure and staff burnout have eased since their peaks, but emergency access and elective waits have not.
+- Across the 32 countries, higher spending and staffing density are associated with smaller elective backlogs (rank correlations about -0.4). Income drives both, so this is an association, not a cause.
+
+---
+
+## 6. Impact and scalability
+
+**Who could benefit**
+
+- The comparison covers 32 countries with a combined population of about 4.9 billion (2023 reference figures), including Nigeria at about 228 million.
+- Direct users are planners and managers at ministries, state health boards, hospital groups and development partners. Indirect beneficiaries are the patients their capacity and supply decisions affect.
+
+**Why it scales**
+
+- Schema-driven: any country or region that supplies the same CSV structure should load with minimal changes (to be confirmed in a pilot).
+- Evidence boundaries scale trust: each new data source is added with its own caveats instead of an unsafe merge.
+- Low cost: open-source stack, runs locally, can be hosted on any standard service.
+
+**Measurable impact (pilot plan)**
+
+| Metric | How we would measure it |
+|---|---|
+| Time to produce a planning brief | Minutes taken by a planner with and without Care-Compass, in a usability session |
+| Question coverage | Share of planner questions answered correctly from computed facts |
+| Data gaps closed | Number of facility-level fields (stock, expiry, disposal) connected after the pilot |
+| Decisions informed | Planning decisions where the dashboard evidence was cited |
+
+No real-world impact or adoption has been measured yet. These are the planned measures for a pilot with intended users and governed local data.
+
+**Roadmap**
+
+1. Usability sessions with planners and hospital managers.
+2. Connect facility stock, consumption, order, lead-time, expiry and disposal records for one state.
+3. Add water, electricity, clinical-waste and emissions measures for environmental impact.
+4. Publish a hosted demo and extend to state and facility levels.
+
+---
+
+## 7. User experience
+
+- Plain-English labels, a glossary, chart captions and a simulated-data notice on every page.
+- A logical flow from summary to comparison to Nigeria to supply evidence to questions to export.
+- Honest empty states: when data cannot answer, the page says so.
+- Next step: usability sessions with health planners and hospital managers.
+
+---
+
+## 8. Try it in three minutes
 
 ```bash
 pip install -r requirements.txt
@@ -56,153 +173,157 @@ pytest -q
 streamlit run app/app.py
 ```
 
-The app runs locally in the browser. The analysis writes `facts.json` and CSV summaries under `exports/`; model training writes `metrics.json` and the saved model under `model/`.
+Suggested walkthrough for judges:
 
-## Hackathon submission answers
+1. Executive summary: read the headline findings.
+2. Country comparison: find the most strained and most stable groups.
+3. Nigeria view: compare Nigeria with its peers.
+4. Supply and demand evidence view: note the stated limits.
+5. Question box: ask "How has emergency access recovered?" and "Which countries were most strained?"
 
-### Project information
+---
+
+## 9. Judging criteria at a glance
+
+| Criterion (weight) | What Care-Compass shows | Where to look |
+|---|---|---|
+| Problem relevance and understanding (20%) | Clear problem, named users and their questions, a workflow that changes from manual reconciliation to repeatable, fact-grounded analysis | Sections 1 and 2 |
+| Innovation and creativity (20%) | Evidence boundaries, fact-grounded chat, whole-country validation, built-in source reconciliation | Section 3 |
+| Technical implementation (20%) | Working Streamlit prototype, reproducible scripts, tests, validated joins, held-out model | Sections 4 and 8 |
+| Impact and scalability (20%) | 32 countries, schema-driven reuse, low cost, a pilot plan with measurable metrics | Section 6 |
+| User experience and design (10%) | Plain English, glossary, captions, logical journey, honest empty states | Sections 2 and 7 |
+| Presentation and pitch (10%) | Two-minute script and slide outline | Section 11 |
+
+---
+
+## 10. Hackathon submission answers (within the portal limits)
 
 **Project Name**
 
-```text
+```
 Care-Compass
 ```
 
 **One-line Problem Statement**
 
-```text
-Health planners need a clear, comparable way to see where capacity pressure, recovery and supply-delivery reliability appear in available data—and where missing operational evidence blocks action.
+```
+Health planners cannot compare capacity strain, pandemic recovery and supply-delivery reliability in one clear view, and cannot tell which operational data is still missing before they act.
 ```
 
-**Project Description**
+**Project Description** (930/1000)
 
-```text
-Care-Compass is a global health-planning dashboard that turns cross-country health-system measures and historical shipment records into a plain-English planning view. It helps government planners and hospital managers examine pandemic capacity strain, recovery, workforce pressure, hospital resources and supply-delivery timing, with a Nigeria-focused profile and global comparisons. The dashboard calculates yearly trends, peer gaps and an association model that is explicitly not a decision forecast. It compares scheduled and actual delivery dates and reports recorded freight-cost coverage. A separate demand dataset is shown only as unverified scenario evidence because its unit, location and item-description mapping are not supplied. The sources cover different periods and are not merged. The tool highlights where verified facility stock, expiry, waste, utilities and emissions data would support the next planning steps.
+```
+Care-Compass is an AI-assisted planning dashboard for health ministries and hospital managers. It replaces manual spreadsheet reconciliation with a repeatable pipeline and a plain-English question box that answers only from computed facts. It ranks 32 countries by capacity strain and recovery (ICU occupancy, emergency 4-hour access, elective waits, readmissions, workforce pressure, spending), profiles Nigeria against income-group peers, and analyses historical shipment timing from scheduled versus recorded dates. A separate demand file is shown as unverified scenario data. The sources cover different periods and places, so Care-Compass refuses to merge them into a misleading score and states what each can and cannot prove. It also reports where verified facility stock, expiry, waste and utility data are needed. Health figures are simulated training data. Built with Python and Streamlit, it runs locally and is tested.
 ```
 
-**Methodology / Project Brief**
+**Methodology / Project Brief** (1246/1500)
 
-```text
-Care-Compass builds a repeatable evidence workflow for global health planning. It validates links between health-system performance, country and time records; calculates country comparisons, a relative capacity-strain index, Nigeria's yearly measures, peer gaps and workforce trends; and tests an association model with entire countries held out during validation. A separate historical shipment file is measured from scheduled to actual delivery date and summarized by year, country, shipment mode and product group. The pipeline reconciles its alternate CSV against record IDs and selected fields and counts each shared line once. A demand file is summarized independently with its unknown unit, absent geography and undocumented item-description mapping made explicit. Since the sources do not share compatible time and location keys, the pipeline does not combine them into a single causal or efficiency score. Dashboard charts cite their source and show the simulated-health-data notice. The facts-based chat and executive report quote computed facts, describe associations rather than causes and identify data gaps. The next step is facility-level stock, consumption, order, expiry, waste and utility data to measure availability, over-ordering and environmental impacts.
+```
+1 Validate. Check keys between performance, workforce, country and date tables (212 regions, 28 quarters, 32 countries).
+2 Measure. Compute phase comparisons (pre, acute, recovery, post), a relative capacity-strain index, Nigeria yearly trends and peer gaps, and workforce pressure.
+3 Model. Fit an association model with whole countries held out during validation, labelled "association model, not a forecast for decisions".
+4 Shipments. Measure scheduled versus recorded delivery dates by year, country, mode and product group. Reconcile the alternate CSV by record ID and selected fields, counting shared lines once, and report freight-cost coverage.
+5 Demand. Summarise the demand file separately, with unit, location and item mapping marked unknown.
+6 Guardrails. Sources lack compatible time and location keys, so they are never merged into one causal or efficiency score. Every chart names its source and shows the simulated-data notice.
+7 Explain. The executive report and question box quote only computed facts from facts.json, describe associations not causes, and list data gaps.
+8 Verify. Automated tests cover findings, reconciliation, chat, report and page loading.
+Next: facility stock, consumption, expiry, waste and utility data.
 ```
 
-### Pitch and voting assets
+**Biggest technical challenge faced?** (369/500)
 
-**Pitch Video** — required upload
-
-Suggested on-camera script:
-
-```text
-Health planners are asked to protect care capacity, improve access and make essential supplies more reliable—often while working with fragmented evidence. Care-Compass gives them a clear, plain-English way to examine those signals across countries, with a focused view of Nigeria.
-
-The dashboard follows hospital access, intensive-care use, waiting times, readmissions, staffing, spending and recovery in the supplied health-system panel. It also examines a separate historical shipment file, comparing scheduled and recorded delivery dates and showing where freight-cost information is missing. A demand file is presented transparently as scenario data because its unit and location are not supplied.
-
-Our key design choice is not to force these sources into a misleading combined score. The health panel is simulated, and the shipment records cover a different period. The dashboard therefore reports patterns and associations, not causes or policy effects. It does not claim to measure stock-outs, expired medicines, waste or emissions.
-
-Care-Compass is a working global planning prototype: it helps decision-makers see the evidence, compare patterns and identify the operational data needed for the next step. With verified facility stock, consumption, purchasing, expiry and resource-use records, this workflow can grow into a stronger tool for availability and resource-efficiency planning.
+```
+Joining sources that describe different places and times. We validated every health-panel key, reconciled duplicate shipment extracts counting shared lines once, kept the unverified demand file separate, and tested the model with whole countries held out. The chat and report quote only computed facts, and missing evidence is shown rather than filled with assumptions.
 ```
 
-Present the script on camera, keep the finished video within the platform's time limit, and upload an accepted video format.
+**What winning means to the team** (315/500)
 
-**Presentation Slides** — required upload
-
-Suggested deck:
-
-- **The planning challenge:** capacity pressure, recovery and essential-supply availability.
-- **The solution:** Care-Compass and its intended users.
-- **What the evidence shows:** use current charts from the dashboard, keeping the simulated health panel separate from the historical shipment extract.
-- **How it works:** calculated facts, cross-country comparisons, country-held-out model evaluation and facts-based chat.
-- **Responsible interpretation:** delivery timing is not facility stock; the demand file has no unit or location; associations are not causes.
-- **The path to impact:** connect verified facility inventory, consumption, purchasing, expiry, waste, water and energy data, then validate with planners.
-
-Use the live dashboard to verify every figure on the slides and keep the relevant data notice visible.
-
-**Demo Link (Optional)**  
-The prototype currently runs locally; there is no public demo URL in this workspace. Publish it through an approved hosting service if judges need browser access.
-
-**GitHub (Optional)**  
-Repository URL supplied for this project: [https://github.com/akolobulus/Care-Compass](https://github.com/akolobulus/Care-Compass). The requested local commit can be prepared here; publishing it requires a push from an authorized environment.
-
-**Prototype (Optional)**  
-Run the Streamlit app using the instructions above. Main entry point: [`app/app.py`](app/app.py).
-
-### Innovation story
-
-**Biggest technical challenge faced?**
-
-```text
-The main challenge was making several datasets useful without implying they describe the same place and time. We validated the health-system joins, reconciled duplicate shipment extracts, counted shared shipment records once and kept unverified demand data separate. We built reports and chat around calculated facts and made missing policy, inventory and environmental evidence visible instead of filling gaps with assumptions.
+```
+Winning would let us take Care-Compass from prototype to pilot. We would test it with health planners and hospital managers, connect governed facility-level stock, expiry and resource-use data, and adapt it for Nigerian states first. It would back a transparent approach: show the evidence, and show where it stops.
 ```
 
-**What would winning mean to the team?**
+**What inspired this problem choice?** (373/500)
 
-```text
-Winning would help us take Care-Compass from a working prototype to a tool shaped with health planners and hospital managers. We want to build on the global comparisons, connect responsibly governed operational data and help teams ask sharper questions about capacity, supply reliability and resource use. It would recognize a practical, transparent approach to health-system planning.
+```
+The Health Track asks how providers can expand capacity, keep essential supplies available and cut avoidable waste. Planners often work from fragmented files with no clear view of what is missing, a pressing reality for health systems like Nigeria's, where our team lead is based. We wanted a tool that makes evidence easier to read and states plainly where the data stops.
 ```
 
-**What inspired this problem choice?**
+**Team Bio** (231/250)
 
-```text
-The Health Track asks how providers can expand capacity, improve essential-supply availability and reduce avoidable waste. We were inspired to make the available evidence easier to interpret while showing where the data stops. By pairing capacity analysis with separate historical delivery signals—and clearly identifying what is still missing—we can help planners focus the next data and improvement work.
+```
+Three builders making plain-English health-planning tools. Team Lead Akolo Bulus (software developer, Lagos), with Amarachi Grace Onyeabor and Hettithanthrige Vidun Tharumika Ariyawansha, building Care-Compass for the Health Track.
 ```
 
-### POD information
+**Demo Link:** none yet. Publish through an approved host if judges need browser access.
 
-**Team Bio**
+**GitHub:** [https://github.com/akolobulus/Care-Compass](https://github.com/akolobulus/Care-Compass)
 
-```text
-A three-person team building a global, plain-English health-planning prototype. Team Lead: Akolo Bulus. Members: Amarachi Grace ONYEABOR and Hettithanthrige Vidun Tharumika Ariyawansha.
+**Prototype:** run `streamlit run app/app.py` (entry point [`app/app.py`](https://claude.ai/chat/app/app.py)).
+
+---
+
+## 11. Pitch
+
+### Video script (about 207 words, fits the 2-minute limit)
+
+```
+Health planners are asked to expand capacity, keep essential supplies available and cut waste, with evidence scattered across spreadsheets that were never built to talk to each other.
+
+Care-Compass fixes the workflow. In one dashboard, a planner sees which of 32 countries were most strained by the pandemic, which recovered, and how Nigeria compares with its peers: intensive-care occupancy, emergency four-hour access, waiting times, staffing and spending.
+
+Instead of digging through files, they ask a plain-English question and get an answer drawn only from computed facts. No invented numbers.
+
+[Demo: open the Nigeria view, then ask, "How has emergency access recovered?"]
+
+A second view analyses historical shipments, comparing scheduled and actual delivery dates. A demand file appears as unverified scenario data, because it has no unit or location.
+
+Here is our key design choice. We refuse to merge sources that do not belong together. Delivery timing is not stock on a shelf, and the health data is simulated, so Care-Compass shows associations, never causes, and names the data still missing.
+
+That honesty is what makes it usable. Plug in verified facility stock, expiry and consumption records, and the same pipeline scales from one country to any health system.
+
+Care-Compass: see the evidence, and see where it stops.
 ```
 
-**POD Members**
+Record with faces on camera, show the live dashboard during the bracketed demo line, and keep the file within the portal limit (MP4, MOV, MKV or WEBM).
 
-- **Akolo Bulus** — Team Lead
-- **Amarachi Grace ONYEABOR** — Member
-- **Hettithanthrige Vidun Tharumika Ariyawansha** — Member
+### Slide outline (PDF or PPT, up to 5MB)
 
-**LinkedIn profiles (Optional):** Not provided. Add each member's verified profile link if they want it included.
+| Slide | Content | Time |
+|---|---|---:|
+| 1 | The challenge: capacity, supplies and waste, with one striking number from Section 5 | 15s |
+| 2 | Who it is for and the workflow it changes (table from Section 1) | 15s |
+| 3 | Care-Compass in one screenshot of the dashboard | 15s |
+| 4 | Live demo or screenshots: country comparison, Nigeria, question box | 30s |
+| 5 | How it works: pipeline diagram and tests | 15s |
+| 6 | Evidence boundaries: what we measure and what we refuse to claim | 15s |
+| 7 | Impact and scale: 32 countries, pilot metrics, roadmap | 15s |
 
-**Team Photo (Optional):** No team photo is present in the workspace.
+Check every figure on a slide against the live dashboard, and keep the data notice visible.
+
+---
 
 ## Project layout
 
-```text
-app/
-  app.py
-backend/
-  chat.py
-  report.py
-datasets/
-  country.csv
-  date.csv
-  health_system.csv
-  fact_health_performance.csv
-  workforce.csv
-  SCMS Dataset.csv
-  Suppy_Chain_Shipment_Data.csv
-  medical_dataset.csv
-scripts/
-  compute_facts.py
-  train_model.py
-tests/
-  test_app.py
-  test_chat.py
-  test_facts.py
-  test_report.py
-exports/                 Generated CSV summaries
-facts.json               Generated facts used by the app and chat
-metrics.json             Generated model validation results
+```
+app/app.py                  Streamlit dashboard
+backend/chat.py, report.py  Question box and executive report
+datasets/                   Health panel, shipment and demand CSVs
+scripts/                    compute_facts.py, train_model.py
+tests/                      test_app, test_chat, test_facts, test_report
+exports/                    Generated CSV summaries
+facts.json, metrics.json    Generated facts and model validation
 ```
 
-## Verification and remaining work
+## What the evidence can and cannot support
 
-Automated tests cover the expected health-system findings, shipment-source reconciliation, demand-data caveats, chat responses, report content and dashboard page loading. Re-run the commands above after changing any source data.
+- **Can:** cross-country comparison of capacity, access, workforce and spending patterns in a simulated scenario; historical delivery timing; descriptive summaries of the demand file.
+- **Cannot:** facility stock-outs, expired medicines, clinical waste, unnecessary procurement, utility use or emissions. Delivery on schedule is not stock at a care site; freight costs are missing for some lines and not inflation-adjusted; the demand file has no unit or location; the data records no policy interventions, so it cannot say why systems recovered.
 
-The following work is needed before treating this as an operational supply-efficiency solution:
+## Remaining work
 
-- Verify the provenance and intended meaning of the supplied shipment and demand files.
-- Obtain current facility-level stock-on-hand, consumption, order, lead-time, stock-out, expiry and disposal records.
-- Add comparable water, electricity, clinical-waste and emissions measures if environmental impact is to be assessed.
-- Establish compatible location and time keys, data governance and privacy safeguards before linking sources.
-- Test the workflow with intended users and evaluate operational impact before making real-world claims.
-- Record the pitch video and upload the slide deck required by the submission portal.
+- Verify provenance and meaning of the shipment and demand files.
+- Obtain facility-level stock, consumption, order, lead-time, stock-out, expiry and disposal records.
+- Add water, electricity, clinical-waste and emissions measures.
+- Establish compatible location and time keys, governance and privacy safeguards before linking sources.
+- Test with intended users and measure operational impact before making real-world claims.
+- Record the pitch video and upload the slides.

@@ -1,0 +1,11 @@
+﻿year,medical_item,record_count,average_recorded_demand,delayed_status_pct
+2019,Antibiotic Capsules,1985,1148.89,51.74
+2019,Hand Sanitizer,4037,1148.16,49.29
+2019,Paracetamol Tablets,2052,1147.18,50.24
+2019,Surgical Mask,6090,1149.69,49.64
+2019,Thermometer,4112,1145.1,50.47
+2020,Antibiotic Capsules,2210,1155.6,49.86
+2020,Hand Sanitizer,4584,1148.23,50.83
+2020,Paracetamol Tablets,2330,1144.24,50.56
+2020,Surgical Mask,6842,1152.06,50.45
+2020,Thermometer,4522,1150.26,48.96
