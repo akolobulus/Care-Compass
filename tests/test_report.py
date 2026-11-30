@@ -38,6 +38,7 @@ def test_executive_report_covers_all_requested_topics_and_trends():
         "What to move toward",
         "Historical shipment and delivery evidence",
         "Demand scenario: what it can and cannot show",
+        "Responsible resource use (SDG 12)",
         "What the data cannot tell us",
         "Method and sources",
     }.issubset(report)
@@ -46,4 +47,5 @@ def test_executive_report_covers_all_requested_topics_and_trends():
     assert "do not establish why the measures changed" in text
     assert "these shipment records cover" in report["Historical shipment and delivery evidence"]
     assert "unit is not supplied" in report["Demand scenario: what it can and cannot show"]
+    assert "not direct measures of avoidable care" in report["Responsible resource use (SDG 12)"]
     assert facts["notice"] in text

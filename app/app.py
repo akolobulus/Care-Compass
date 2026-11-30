@@ -29,6 +29,7 @@ PAGE_NAMES = [
     "Nigeria's wider trends",
     "Workforce",
     "Supply chain and demand evidence",
+    "Responsible resource use (SDG 12)",
     "Disease trends",
     "What Nigeria could move toward",
     "Ask the data",
@@ -447,6 +448,55 @@ elif page == "Supply chain and demand evidence":
     )
     st.caption(demand["interpretation_note"])
 
+elif page == "Responsible resource use (SDG 12)":
+    st.write(
+        "These health-system measures are signals to review when planning resource use. They do "
+        "not directly measure avoidable care, procurement efficiency, medicine waste or environmental impact."
+    )
+    resource_indicators = (
+        ("average_hospital_stay_days", "Average hospital stay"),
+        ("emergency_readmissions_pct", "Emergency readmissions within thirty days"),
+        ("intensive_care_occupancy_pct", "Intensive care beds in use"),
+        ("health_spending_per_person", "Health spending per person"),
+    )
+    for key, title in resource_indicators:
+        indicator = nigeria["yearly_indicators"][key]
+        chart_data = pd.DataFrame(indicator["nigeria"]).rename(
+            columns={"year": "Year", "value": "Nigeria"}
+        )
+        for series_key, series_label in (
+            ("peer_average", "Lower-middle-income peers"),
+            ("stable_group_average", "Lowest-strain countries"),
+        ):
+            comparison = pd.DataFrame(indicator[series_key]).rename(
+                columns={"year": "Year", "value": series_label}
+            )
+            chart_data = chart_data.merge(
+                comparison, on="Year", validate="one_to_one"
+            )
+        line_chart(
+            chart_data,
+            f"{title}: Nigeria and comparison groups",
+            ", ".join(indicator["source_files"]),
+        )
+    shipments = facts["supply_chain"]["historical_shipments"]
+    st.subheader("Separate historical delivery signal")
+    st.metric(
+        "Shipment lines delivered on or before schedule",
+        f"{shipments['on_or_before_schedule_pct']:.1f}%",
+    )
+    st.caption(
+        f"Source: {shipments['canonical_source']}. This shipment extract covers "
+        f"{shipments['period']['first_year']} to {shipments['period']['last_year']} and is "
+        "not joined to the health-system panel. Delivery timing does not prove stock availability."
+    )
+    st.subheader("Evidence still needed")
+    st.write(
+        "Facility stock on hand, consumption, orders, stock-outs, expiry and disposal records "
+        "would be needed to examine supply waste. Water, electricity, clinical-waste and emissions "
+        "records would be needed to estimate environmental impact."
+    )
+
 elif page == "Disease trends":
     disease = facts["disease"]
     regions = pd.DataFrame(disease["by_who_region"])
@@ -517,15 +567,24 @@ elif page == "What Nigeria could move toward":
     )
 
 elif page == "Ask the data":
-    st.write("Answers use the calculated facts and show which facts section was used.")
+    st.write(
+        "Answers use calculated facts and show which facts section was used. When Groq is "
+        "configured, it receives only your question and the matched facts from this dashboard; "
+        "it does not receive the source CSV files."
+    )
     question = st.text_input("Your question", placeholder="For example: Where did Nigeria rank?")
     if question:
         try:
-            result = answer_question(question, facts)
+            try:
+                groq_api_key = st.secrets.get("GROQ_API_KEY")
+            except FileNotFoundError:
+                groq_api_key = None
+            result = answer_question(question, facts, api_key=groq_api_key)
         except RuntimeError as error:
             st.error(str(error))
         else:
             st.write(result.text)
+            st.caption("Answer mode: " + result.provider)
             st.caption("Facts section used: " + (", ".join(result.sections) if result.sections else "No matching section"))
 
 elif page == "Summary":

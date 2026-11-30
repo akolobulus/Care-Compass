@@ -256,6 +256,22 @@ def build_executive_report(facts: dict[str, Any]) -> dict[str, str]:
         "as a mapping to the medical-item labels. These rows cannot establish clinical demand, "
         "stock availability or a medicine shortage."
     )
+    responsible_resource_use = "\n\n".join(
+        describe_indicator(indicators[key], years)
+        for key in (
+            "average_hospital_stay_days",
+            "emergency_readmissions_pct",
+            "intensive_care_occupancy_pct",
+            "health_spending_per_person",
+        )
+    )
+    responsible_resource_use += (
+        "\n\nThese measures are indicators for review, not direct measures of avoidable care, "
+        "waste, procurement efficiency or environmental impact. The separate historical shipment "
+        f"file records {shipments['on_or_before_schedule_pct']:.1f}% of dated lines arriving on "
+        "or before schedule, but it does not establish facility stock availability. The supplied "
+        "files contain no facility stock, expiry, disposal, utility or emissions records."
+    )
     limitations = (
         "The files contain no policy, funding-decision or intervention records, so they cannot "
         "say what Nigeria or another country chose to do. Health-system performance, workforce "
@@ -303,6 +319,7 @@ def build_executive_report(facts: dict[str, Any]) -> dict[str, str]:
         "What to move toward": track_context,
         "Historical shipment and delivery evidence": shipment_context,
         "Demand scenario: what it can and cannot show": demand_context,
+        "Responsible resource use (SDG 12)": responsible_resource_use,
         "What the data cannot tell us": limitations,
         "Association model": model_detail,
         "Method and sources": (
